@@ -1,7 +1,6 @@
 import os
 import time
 from collections import deque
-
 import paramiko
 import requests
 
@@ -132,7 +131,7 @@ def main():
                         remember_event(event_id)
 
                 initialized = True
-                print(f"[INFO] 초기 워밍업 완료 | 기존 로그 {len(hits)}건은 차단하지 않음")
+                print(f"이전로그 차단 미진행")
                 time.sleep(POLL_INTERVAL)
                 continue
 
@@ -140,10 +139,10 @@ def main():
                 process_hit(hit)
 
         except requests.exceptions.RequestException as e:
-            print(f"[ERROR] 요청 실패: {e}")
+            print(f"[ERROR]: {e}")
 
         except Exception as e:
-            print(f"[ERROR] 예상치 못한 오류: {e}")
+            print(f"[ERROR] : {e}")
 
         time.sleep(POLL_INTERVAL)
 
